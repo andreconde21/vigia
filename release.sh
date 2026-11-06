@@ -5,7 +5,8 @@ set -euo pipefail
 v="${1:?version, e.g. 0.1.0}"
 : "${VIGIA_KEYSTORE:?path to the signing keystore}" "${VIGIA_KEYSTORE_PASSWORD:?keystore password}"
 export VIGIA_VERSION_NAME="$v"
-export VIGIA_VERSION_CODE="$(( $(git tag -l 'v*' | wc -l) + 1 ))"
+# 0.1.0 (1) and 0.1.1 (2) were built before the repo had tags, so tag N gets versionCode N + 3.
+export VIGIA_VERSION_CODE="${VIGIA_VERSION_CODE:-$(( $(git tag -l 'v*' | wc -l) + 3 ))}"
 ./gradlew --console=plain testReleaseUnitTest assembleRelease
 out=build/release; rm -rf "$out"; mkdir -p "$out"
 cp app/build/outputs/apk/release/app-release.apk "$out/vigia.apk"

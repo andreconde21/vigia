@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vigia — Uptime Kuma at a glance</title>
+  <meta name="description" content="Vigia is a free Android app for Uptime Kuma: what's down first, everything else grouped, and a status dot on your Yoke home screen. No account, no tracking.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="/"><img src="icon.svg" alt="" width="28" height="28"> Vigia</a>
+    <nav>
+      <a href="#install">Install</a>
+      <a href="https://github.com/andreconde21/vigia">Source</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="copy">
+        <p class="kicker">For Uptime Kuma · free · no account</p>
+        <h1>Know what's down<br>before you<br>open anything.</h1>
+        <p class="lede">Vigia puts your Uptime Kuma on your phone: the monitors that are down or pending first, everything else grouped by product. With the Yoke launcher, a small <span class="dot"></span>2 under the clock tells you at a glance.</p>
+        <div class="actions">
+          <a class="button" href="/vigia.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+            Download for Android
+          </a>
+          <span class="meta" id="release">Android 8 or newer</span>
+        </div>
+      </div>
+      <div class="phones">
+        <figure class="phone back"><img src="home.webp" alt="Yoke home screen: the clock, the date and a red status dot with the number 3 under it" width="270" height="600"></figure>
+        <figure class="phone front"><img src="list.webp" alt="Vigia: 21 up, 2 down, 1 pending; the down and pending monitors listed by product" width="270" height="600"></figure>
+      </div>
+    </section>
+
+    <section class="grid wrap">
+      <article>
+        <h2>Problems first</h2>
+        <p>Open Vigia and you see only what needs you: down in red, pending in amber, and for how long. Switch to All for every monitor, grouped by product ("Shop - API" goes under Shop), with search. Tap one to open it in Kuma.</p>
+      </article>
+      <article>
+        <h2>A dot on your home screen</h2>
+        <p>In the <a href="https://yoke.andreconde.com">Yoke launcher</a>, turn on Settings → Status dots → Vigia. A <span class="dot"></span>with the count sits under the date, green when all is well (or hidden, if you prefer). Tap it for the list, without opening the app.</p>
+      </article>
+      <article>
+        <h2>No battery cost</h2>
+        <p>There is no background job. Vigia asks Kuma only while you look at it or at the Yoke dot, at most every couple of minutes. Alerts stay where they are: Kuma's own notifications.</p>
+      </article>
+      <article>
+        <h2>Your data stays yours</h2>
+        <p>The phone talks to your Kuma directly with a read-only API key. No cloud, no analytics, no account. Only Yoke can read Vigia's list; other apps on the phone can't. The source is public.</p>
+      </article>
+    </section>
+
+    <section class="install wrap" id="install">
+      <h2>Install</h2>
+      <ol>
+        <li><strong>Download the APK</strong> on your Android phone and open it. Android asks once whether your browser may install apps: allow it, then tap Install.</li>
+        <li><strong>Create an API key in Kuma:</strong> Settings → API Keys → Generate. Copy it (it starts with <code>uk</code>).</li>
+        <li><strong>Open Vigia</strong>, enter your Kuma address (https) and paste the key. Done. Kuma with authentication disabled needs no key.</li>
+        <li><strong>Optional, in Yoke:</strong> Settings → Connections → Status dots → Vigia.</li>
+      </ol>
+      <p class="note">Kuma only on a private network (Tailscale, VPN)? Keep the phone on it. Vigia reads Kuma's <code>/metrics</code> endpoint with an API key, so it needs Uptime Kuma 1.21 or newer.</p>
+      <p class="note">Built from the <a href="https://github.com/andreconde21/vigia">public source</a>. Each APK's SHA-256 is published next to it; the signing certificate's SHA-256 is <code>a0543d27549fba3bfc6c6caeb315aeb7f9aebdddd0f83266ea74e16caae61747</code>.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Vigia is MIT-licensed and not affiliated with the Uptime Kuma project. <em>Vigia</em> is Portuguese for lookout.</p>
+  </footer>
+
+  <script>
+    fetch("https://api.github.com/repos/andreconde21/vigia/releases/latest")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel || !rel.tag_name) return;
+        document.getElementById("release").textContent = "Version " + rel.tag_name.replace(/^v/, "") + " · Android 8 or newer";
+      })
+      .catch(function () {});
+  </script>
+</body>
+</html>
